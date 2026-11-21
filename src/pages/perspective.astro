@@ -6,7 +6,7 @@ const essays = await getCollection('essays');
 const sortedEssays = essays.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
-<BaseLayout title="Perspective">
+<BaseLayout title="Perspective" description="Essays on pricing, growth and commercial execution, drawn from practice.">
     <h1>Perspective</h1>
     <p style="font-size: 19px; color: var(--text-secondary); margin-bottom: 72px;">Essays on pricing and commercial execution.</p>
 

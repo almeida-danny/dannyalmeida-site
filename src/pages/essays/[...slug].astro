@@ -14,7 +14,12 @@ const { essay } = Astro.props;
 const { Content } = await essay.render();
 ---
 
-<BaseLayout title={essay.data.title}>
+<BaseLayout
+    title={essay.data.title}
+    description={essay.data.description}
+    type="article"
+    publishedTime={essay.data.date}
+>
     <article class="essay">
         <h1>{essay.data.title}</h1>
         <div class="essay-meta">{essay.data.date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</div>
