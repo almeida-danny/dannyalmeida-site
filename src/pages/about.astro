@@ -2,60 +2,37 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="About">
+<BaseLayout title="About" description="Danny Almeida leads pricing at Lennar. Previously at Alvarez & Marsal, Simon-Kucher and GLG.">
     <h1>About</h1>
 
-    <p class="intro">I've spent the majority of my career working at the intersection of pricing, growth, and value creation—often in environments where the analytical answer was clear, but the organizational path forward was not.</p>
-
-    <p class="intro">My work has spanned advisory roles, embedded operating leadership, and hands-on execution across complex, multi-division organizations. The common thread has been helping leadership teams translate strategic intent into durable commercial capability.</p>
-
-    <div class="divider"></div>
-
     <section>
-        <h2>Background</h2>
+        <p>I lead pricing at Lennar, one of the largest homebuilders in the United States, across 46 divisions that operate with a good deal of autonomy.</p>
 
-        <p>Earlier in my career, I worked in pricing and commercial strategy advisory roles, partnering with leadership teams across industries to address growth, margin, and operating model challenges. That experience sharpened my view that pricing is rarely a math problem in isolation—it is a governance, incentive, and behavioral problem as much as an analytical one.</p>
+        <p>In advisory roles, I've led value creation engagements for private equity–backed companies at Alvarez &amp; Marsal, in its Private Equity Performance Improvement group, and led commercial strategy work at Simon-Kucher. I've also worked at Booz Allen Hamilton.</p>
 
-        <p>In subsequent roles, I've focused on building and scaling pricing and revenue capabilities within operating environments, working directly with executives and frontline teams to embed decision discipline into day-to-day cadence. The emphasis has consistently been on creating systems that outlast any individual initiative.</p>
+        <p>Closer to the investment side, I've supported private equity deal teams at GLG on commercial diligence and post-close growth planning, and worked in early-stage venture capital.</p>
     </section>
 
     <div class="divider"></div>
 
-    <section>
-        <h2>How I think about the work</h2>
+    <section id="contact">
+        <h2>Contact</h2>
 
-        <p>I tend to view pricing and commercial excellence as infrastructure, not tactics. The objective is not simply to set the right number, but to ensure that the organization can make coherent decisions under pressure—across divisions, regions, and changing market conditions.</p>
+        <p>I also advise a small number of companies independently. If something here connects with a problem you're working through, I'm glad to talk.</p>
 
-        <p>That means aligning decision rights, clarifying guardrails, and designing incentives that reinforce desired behavior. It also means resisting the temptation to over-engineer solutions that cannot be sustained operationally.</p>
-
-        <p>In practice, most meaningful improvement comes from narrowing ambiguity rather than adding complexity.</p>
-    </section>
-
-    <div class="divider"></div>
-
-    <section>
-        <h2>Outside of work</h2>
-
-        <p>I'm based in Miami. Outside of professional work, I'm interested in long-horizon thinking, systems design, and how organizations sustain performance over time. Much of the writing on this site reflects questions that have emerged from real operating environments rather than abstract theory.</p>
+        <p>The easiest way to reach me is <a href="https://linkedin.com/in/danielfrancisalmeida" class="contact-link">LinkedIn</a>. You can also email me at <a href="mailto:daniel.almeida@wyngrove.com" class="contact-link">daniel.almeida@wyngrove.com</a>.</p>
     </section>
 </BaseLayout>
 
 <style>
-    .intro {
-        font-size: 19px;
-        color: var(--text-secondary);
-        line-height: 1.7;
-        margin-bottom: 24px;
-        max-width: 620px;
+    .contact-link {
+        color: var(--text-primary);
+        text-decoration: none;
+        border-bottom: 1px solid var(--border);
+        transition: border-color 0.2s ease;
     }
 
-    .intro:last-of-type {
-        margin-bottom: 72px;
-    }
-
-    @media (max-width: 768px) {
-        .intro:last-of-type {
-            margin-bottom: 56px;
-        }
+    .contact-link:hover {
+        border-bottom-color: var(--accent);
     }
 </style>
