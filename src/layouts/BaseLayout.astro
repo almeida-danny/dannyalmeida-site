@@ -1,7 +1,7 @@
 ---
 const {
     title,
-    description = 'Notes on pricing-led growth, commercial execution and value creation in complex organizations.',
+    description = 'Essays on pricing, growth and commercial execution.',
     type = 'website',
     publishedTime,
 } = Astro.props;
@@ -39,14 +39,14 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
 <body>
     <div class="container">
         <header>
-            <a href="/" class="name">Danny Almeida</a>
-            
+            <div class="masthead">
+                <a href="/" class="name">Danny Almeida</a>
+                <p class="tagline">Notes on pricing, growth and commercial execution</p>
+            </div>
+
             <nav>
-                <a href="/">Home</a>
-                <a href="/perspective">Perspective</a>
                 <a href="/work">Work</a>
                 <a href="/about">About</a>
-                <a href="/contact">Contact</a>
             </nav>
         </header>
 
@@ -113,6 +113,23 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
 
     .name:hover {
         color: var(--accent);
+    }
+
+    .tagline {
+        font-family: 'Work Sans', sans-serif;
+        font-size: 14px;
+        letter-spacing: 0.01em;
+        color: var(--text-tertiary);
+        margin: 4px 0 0;
+    }
+
+    .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
     }
 
     nav {

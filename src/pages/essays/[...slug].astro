@@ -3,14 +3,15 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
 export async function getStaticPaths() {
-  const essays = await getCollection('essays');
-  return essays.map((essay) => ({
+  const essays = (await getCollection('essays'))
+    .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  return essays.map((essay, i) => ({
     params: { slug: essay.slug },
-    props: { essay },
+    props: { essay, newer: essays[i - 1], older: essays[i + 1] },
   }));
 }
 
-const { essay } = Astro.props;
+const { essay, newer, older } = Astro.props;
 const { Content } = await essay.render();
 ---
 
@@ -21,13 +22,30 @@ const { Content } = await essay.render();
     publishedTime={essay.data.date}
 >
     <article class="essay">
-        <h1>{essay.data.title}</h1>
         <div class="essay-meta">{essay.data.date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</div>
-        
+        <h1>{essay.data.title}</h1>
+
         <div class="essay-content">
             <Content />
         </div>
     </article>
+
+    {(older || newer) && (
+        <nav class="essay-nav">
+            {older && (
+                <a href={`/essays/${older.slug}`}>
+                    <span class="essay-nav-label">Previous</span>
+                    {older.data.title}
+                </a>
+            )}
+            {newer && (
+                <a href={`/essays/${newer.slug}`}>
+                    <span class="essay-nav-label">Next</span>
+                    {newer.data.title}
+                </a>
+            )}
+        </nav>
+    )}
 </BaseLayout>
 
 <style is:global>
@@ -35,7 +53,39 @@ const { Content } = await essay.render();
         font-family: 'Work Sans', sans-serif;
         font-size: 14px;
         color: var(--text-tertiary);
+        margin-bottom: 16px;
+    }
+
+    article.essay h1 {
         margin-bottom: 64px;
+    }
+
+    .essay-nav {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        margin-top: 72px;
+        padding-top: 32px;
+        border-top: 1px solid var(--border);
+    }
+
+    .essay-nav a {
+        color: var(--text-primary);
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    .essay-nav a:hover {
+        color: var(--accent);
+    }
+
+    .essay-nav-label {
+        display: block;
+        font-family: 'Work Sans', sans-serif;
+        font-size: 13px;
+        letter-spacing: 0.02em;
+        color: var(--text-tertiary);
+        margin-bottom: 4px;
     }
 
     .essay-content {
@@ -74,7 +124,7 @@ const { Content } = await essay.render();
     }
 
     @media (max-width: 768px) {
-        .essay-meta {
+        article.essay h1 {
             margin-bottom: 48px;
         }
 

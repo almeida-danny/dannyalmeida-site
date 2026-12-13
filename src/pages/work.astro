@@ -2,57 +2,36 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="Work" description="Pricing, growth and commercial execution in situations where the analysis exists but the organization hasn't caught up.">
+<BaseLayout title="Work" description="Situations from practice in pricing, growth and commercial execution.">
     <h1>Work</h1>
 
-    <p class="intro">Most of my work happens where the analysis already exists but decision-making, incentives or operating cadence haven't caught up with it.</p>
+    <p class="intro">A few situations from practice, described without names.</p>
+
+    <div class="vignette">
+        <p>A multi-division enterprise with centralized pricing analytics and inconsistent pricing behavior. The model wasn't the issue. Escalation paths were unclear, and regional leaders were rewarded for different things. The work was redefining who decides what and making pricing part of the weekly operating cadence.</p>
+    </div>
+
+    <div class="vignette">
+        <p>A Series C software company preparing to move upmarket. Its pricing was built for volume, not deal size, and the sales team had never run multi-year enterprise deals. The packaging, the compensation plan and the deal process all had to change together.</p>
+    </div>
+
+    <div class="vignette">
+        <p>A growth-stage company where product and sales held different assumptions about what customers valued. Product built features no one paid for; sales discounted to close. The fix was not a pricing tactic. It was a shared view of value that both the roadmap and the sales motion answered to.</p>
+    </div>
+
+    <div class="vignette">
+        <p>A company grown through acquisition, with five pricing models across its business units. Finance couldn't model the business, sales couldn't cross-sell and customers were confused. The work was consolidating the structure without putting existing revenue at risk, and setting rules that kept it from fragmenting again.</p>
+    </div>
 
     <div class="divider"></div>
 
-    <section>
-        <h2>What the work involves</h2>
-
-        <p><strong>Pricing architecture.</strong> Structuring pricing around how customers actually adopt a product and get value from it, so that expansion follows from use rather than from negotiation. The harder question is rarely what to charge. It is how.</p>
-
-        <p><strong>Commercial execution.</strong> What turns a pricing strategy into revenue: how sales and customer teams operate in the field, where deals break down and which incentives quietly work against the plan.</p>
-
-        <p><strong>Value creation in complex organizations.</strong> Getting to outcomes when authority is distributed, incentives conflict and the problem belongs to several functions at once.</p>
-    </section>
-
-    <div class="divider"></div>
-
-    <section>
-        <h2>Representative situations</h2>
-
-        <div class="vignette">
-            <p>A multi-division enterprise with inconsistent pricing behavior despite centralized analytics. The issue wasn't the model. It was unclear escalation paths and incentives that pulled regional leaders in different directions. The work focused on redefining decision rights and making pricing part of the weekly operating cadence.</p>
-        </div>
-
-        <div class="vignette">
-            <p>A Series C SaaS company preparing to move upmarket. Its pricing was built for volume, not deal size, and the sales team had never run multi-year enterprise deals. We redesigned the packaging, rebuilt the compensation plan and put in place what a different sales motion required.</p>
-        </div>
-
-        <div class="vignette">
-            <p>A growth-stage company where product and sales held different assumptions about what customers valued. Product built features no one paid for; sales discounted to close. The work wasn't about pricing tactics. It was about a shared understanding of value, a roadmap tied to commercial outcomes and feedback between the two teams that actually worked.</p>
-        </div>
-
-        <div class="vignette">
-            <p>An organization grown through acquisition, with five pricing models across its business units. Finance couldn't model the business, sales couldn't cross-sell and customers were confused. The work involved rationalizing the structure without disrupting existing revenue, building migration paths for customers and setting governance that kept it from fragmenting again.</p>
-        </div>
-    </section>
-
-    <div class="divider"></div>
-
-    <p class="closing">The thinking behind this work is in <a href="/perspective">Perspective</a>.</p>
+    <p class="closing">The thinking behind this work is in the <a href="/">essays</a>.</p>
 </BaseLayout>
 
 <style>
     .intro {
-        font-size: 19px;
         color: var(--text-secondary);
-        line-height: 1.7;
-        margin-bottom: 72px;
-        max-width: 620px;
+        margin-bottom: 56px;
     }
 
     .vignette {
@@ -61,7 +40,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         border-bottom: 1px solid var(--border);
     }
 
-    .vignette:last-child {
+    .vignette:last-of-type {
         margin-bottom: 0;
         padding-bottom: 0;
         border-bottom: none;
@@ -83,10 +62,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
 
     @media (max-width: 768px) {
-        .intro {
-            margin-bottom: 56px;
-        }
-
         .vignette {
             margin-bottom: 28px;
             padding-bottom: 28px;
