@@ -1,5 +1,42 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Each situation shows its preview up front. Everything under `details`
+// stays hidden until the visitor opens it.
+//
+// `facts` is optional: short label/value pairs (for example Sector, Role,
+// Timeframe, Outcome) shown as a list above the detail text. A situation
+// with no facts simply leaves the list out.
+const situations = [
+    {
+        preview: 'A multi-division enterprise with centralized pricing analytics and inconsistent pricing behavior.',
+        facts: [],
+        details: [
+            "The model wasn't the issue. Escalation paths were unclear, and regional leaders were rewarded for different things. The work was redefining who decides what and making pricing part of the weekly operating cadence.",
+        ],
+    },
+    {
+        preview: 'A Series C software company preparing to move upmarket.',
+        facts: [],
+        details: [
+            'Its pricing was built for volume, not deal size, and the sales team had never run multi-year enterprise deals. The packaging, the compensation plan and the deal process all had to change together.',
+        ],
+    },
+    {
+        preview: 'A growth-stage company where product and sales held different assumptions about what customers valued.',
+        facts: [],
+        details: [
+            'Product built features no one paid for; sales discounted to close. The fix was not a pricing tactic. It was a shared view of value that both the roadmap and the sales motion answered to.',
+        ],
+    },
+    {
+        preview: 'A company grown through acquisition, with five pricing models across its business units.',
+        facts: [],
+        details: [
+            "Finance couldn't model the business, sales couldn't cross-sell and customers were confused. The work was consolidating the structure without putting existing revenue at risk, and setting rules that kept it from fragmenting again.",
+        ],
+    },
+];
 ---
 
 <BaseLayout title="Work" description="Situations from practice in pricing, growth and commercial execution.">
@@ -7,21 +44,33 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     <p class="intro">A few situations from practice, described without names.</p>
 
-    <div class="vignette">
-        <p>A multi-division enterprise with centralized pricing analytics and inconsistent pricing behavior. The model wasn't the issue. Escalation paths were unclear, and regional leaders were rewarded for different things. The work was redefining who decides what and making pricing part of the weekly operating cadence.</p>
-    </div>
-
-    <div class="vignette">
-        <p>A Series C software company preparing to move upmarket. Its pricing was built for volume, not deal size, and the sales team had never run multi-year enterprise deals. The packaging, the compensation plan and the deal process all had to change together.</p>
-    </div>
-
-    <div class="vignette">
-        <p>A growth-stage company where product and sales held different assumptions about what customers valued. Product built features no one paid for; sales discounted to close. The fix was not a pricing tactic. It was a shared view of value that both the roadmap and the sales motion answered to.</p>
-    </div>
-
-    <div class="vignette">
-        <p>A company grown through acquisition, with five pricing models across its business units. Finance couldn't model the business, sales couldn't cross-sell and customers were confused. The work was consolidating the structure without putting existing revenue at risk, and setting rules that kept it from fragmenting again.</p>
-    </div>
+    {situations.map((s) => (
+        <article class="vignette">
+            <p class="preview">{s.preview}</p>
+            <details>
+                <summary>
+                    <span class="label-more">See more</span>
+                    <span class="label-less">See less</span>
+                    <svg class="chevron" viewBox="0 0 12 12" width="10" height="10" aria-hidden="true" focusable="false">
+                        <path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </summary>
+                <div class="more">
+                    {s.facts.length > 0 && (
+                        <dl class="facts">
+                            {s.facts.map((f) => (
+                                <div>
+                                    <dt>{f.label}</dt>
+                                    <dd>{f.value}</dd>
+                                </div>
+                            ))}
+                        </dl>
+                    )}
+                    {s.details.map((d) => <p>{d}</p>)}
+                </div>
+            </details>
+        </article>
+    ))}
 
     <div class="divider"></div>
 
@@ -46,6 +95,90 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         border-bottom: none;
     }
 
+    .preview {
+        margin-bottom: 12px;
+    }
+
+    summary {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-family: 'Work Sans', sans-serif;
+        font-size: 14px;
+        letter-spacing: 0.02em;
+        color: var(--text-secondary);
+        cursor: pointer;
+        list-style: none;
+        padding: 4px 0;
+        border-bottom: 1px solid var(--border);
+        transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    summary::-webkit-details-marker {
+        display: none;
+    }
+
+    summary:hover {
+        color: var(--text-primary);
+        border-bottom-color: var(--accent);
+    }
+
+    summary:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 2px;
+    }
+
+    .chevron {
+        transition: transform 0.2s ease;
+    }
+
+    details[open] .chevron {
+        transform: rotate(180deg);
+    }
+
+    .label-less,
+    details[open] .label-more {
+        display: none;
+    }
+
+    details[open] .label-less {
+        display: inline;
+    }
+
+    .more {
+        padding-top: 20px;
+    }
+
+    .more p:last-child {
+        margin-bottom: 0;
+    }
+
+    .facts {
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        gap: 6px 20px;
+        margin-bottom: 20px;
+        font-family: 'Work Sans', sans-serif;
+        font-size: 14px;
+    }
+
+    .facts div {
+        display: contents;
+    }
+
+    .facts dt {
+        color: var(--text-tertiary);
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        font-size: 12px;
+        padding-top: 2px;
+    }
+
+    .facts dd {
+        color: var(--text-secondary);
+    }
+
     .closing {
         color: var(--text-secondary);
     }
@@ -59,6 +192,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     .closing a:hover {
         border-bottom-color: var(--accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .chevron,
+        summary {
+            transition: none;
+        }
     }
 
     @media (max-width: 768px) {
